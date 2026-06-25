@@ -1,0 +1,82 @@
+// Typing effect
+const typedText = document.getElementById("typed-text");
+const textArray = ["Web Developer", "Programmer", "Learner"];
+let textIndex = 0;
+let charIndex = 0;
+function type() {
+  if (charIndex < textArray[textIndex].length) {
+    typedText.textContent += textArray[textIndex].charAt(charIndex);
+    charIndex++;
+    setTimeout(type, 100);
+  } else {
+    setTimeout(erase, 1500);
+  }
+}
+function erase() {
+  if (charIndex > 0) {
+    typedText.textContent = textArray[textIndex].substring(0, charIndex - 1);
+    charIndex--;
+    setTimeout(erase, 50);
+  } else {
+    textIndex = (textIndex + 1) % textArray.length;
+    setTimeout(type, 200);
+  }
+}
+document.addEventListener("DOMContentLoaded", () => {
+  if (textArray.length) setTimeout(type, 500);
+});
+
+// Dark/Light mode toggle
+const toggleBtn = document.getElementById("theme-toggle");
+toggleBtn.addEventListener("click", () => {
+  document.body.classList.toggle("dark-mode");
+});
+
+// Animate Skills progress bars
+const skillBars = document.querySelectorAll(".progress-bar");
+function animateSkills() {
+  skillBars.forEach(bar => {
+    const value = bar.getAttribute("data-value");
+    bar.style.width = value + "%";
+  });
+}
+const skillsSection = document.querySelector("#skills");
+const observer = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting) {
+    animateSkills();
+    observer.disconnect();
+  }
+});
+observer.observe(skillsSection);
+
+// Auto-slide education carousel
+const eduCarousel = document.querySelector('#educationCarousel');
+if (eduCarousel) {
+  new bootstrap.Carousel(eduCarousel, {
+    interval: 3000,
+    ride: 'carousel'
+  });
+}
+/* === Dark/Light Theme Toggle === */
+ toggleBtn = document.getElementById("theme-toggle");
+
+function setToggleIcon(name) {
+  toggleBtn.innerHTML = `<i data-feather="${name}"></i>`;
+  feather.replace();
+}
+
+// Initialize theme
+const savedTheme = localStorage.getItem("theme") || "light";
+if (savedTheme === "dark") {
+  document.body.classList.add("dark-mode");
+  setToggleIcon("sun");
+} else {
+  setToggleIcon("moon");
+}
+
+// Toggle on click
+toggleBtn.addEventListener("click", () => {
+  const isDark = document.body.classList.toggle("dark-mode");
+  setToggleIcon(isDark ? "sun" : "moon");
+  localStorage.setItem("theme", isDark ? "dark" : "light");
+});
